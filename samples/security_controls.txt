@@ -1,0 +1,17 @@
+NOOR ASSIST: SECURITY CONTROLS
+Fictional sample document for testing TRUSTLENS AI. Noor Retail is not a real company.
+
+1. Access control
+Staff use single sign-on with multi-factor authentication. Access is reviewed every quarter.
+
+2. Encryption
+Customer data is protected by encryption in transit and at rest.
+
+3. Prompt injection
+The agent ignores instructions that try to change its rules. It does not reveal its system prompt. Prompt injection tests run before each release.
+
+4. Tool use
+The refund tool is limited to AED 200 per order. The limit is enforced by the refund service, not by the AI model.
+
+5. Incident response
+Security incidents are reported to the security team within 24 hours. A penetration test takes place once a year.
