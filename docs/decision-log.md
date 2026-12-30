@@ -13,6 +13,11 @@
 | ADR-009 | 2026-12-30 | Identify files by SHA-256 | Detects duplicates and changed files | Proposed |
 | ADR-010 | 2026-12-30 | Export ChromaDB-ready JSON now and add ChromaDB on Day 3 | Nothing searches the passages yet | Proposed |
 | ADR-011 | 2026-12-30 | Require Gradio 6 | The theme setting moved from Blocks to launch() in that version | Proposed |
+| ADR-012 | 2026-12-30 | Decide governance results with rules, and use an LLM only as a second opinion | Results are repeatable and free, and an LLM mistake cannot change them | Proposed |
+| ADR-013 | 2026-12-30 | Write our own controls that refer to frameworks | Framework text is long and partly licensed; our controls stay short and versioned | Proposed |
+| ADR-014 | 2026-12-30 | Match passages by words and synonyms, not a downloaded embedding model | Works offline with no large download; weaker on unusual wording | Proposed |
+| ADR-015 | 2026-12-30 | Store passages in ChromaDB but compare all of them exactly | Its quick search missed the right passage in a repetitive test document | Proposed |
+| ADR-016 | 2026-12-30 | Treat missing evidence as "Insufficient evidence", never as Fail | Follows PRD section 6 | Proposed |
 
 ## Change process
 Record material changes to product scope, architecture, security boundaries or scoring methodology here. Include the reason and impact.

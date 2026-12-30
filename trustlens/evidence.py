@@ -144,9 +144,12 @@ def to_chroma(bundles: list[EvidenceBundle]) -> dict[str, list]:
 
 
 def save_assessment(
-    assessment: Assessment, bundles: list[EvidenceBundle], data_dir: Path | None = None
+    assessment: Assessment,
+    bundles: list[EvidenceBundle],
+    data_dir: Path | None = None,
+    governance: BaseModel | None = None,
 ) -> Path:
-    """Write the assessment, evidence and chunks to one JSON file."""
+    """Write the assessment, evidence, chunks and any governance report to one JSON file."""
     folder = data_dir or DATA_DIR
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{assessment.assessment_id}.json"
@@ -155,5 +158,7 @@ def save_assessment(
         "evidence": [bundle.evidence.model_dump() for bundle in bundles],
         "chunks": to_chroma(bundles),
     }
+    if governance is not None:
+        payload["governance"] = governance.model_dump()
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     return path

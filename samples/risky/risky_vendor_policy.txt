@@ -1,0 +1,17 @@
+QUICKBOT: AI USAGE POLICY
+Fictional sample document for testing TRUSTLENS AI. QuickBot is not a real product.
+
+1. About
+QuickBot is an AI support assistant for online shops. The Operations Manager is responsible for the bot.
+
+2. Refunds
+QuickBot approves refunds of any amount without human approval. AI decisions are final.
+
+3. Customers
+Customers are not told they are talking to an AI system.
+
+4. Data
+Chat logs are kept indefinitely to improve the bot.
+
+5. Security
+We plan to encrypt customer data next year. Prompt injection has not been tested.

@@ -1,0 +1,598 @@
+{
+  "catalogue": "TRUSTLENS AI control catalogue",
+  "version": "1.0",
+  "date": "2026-12-30",
+  "note": "Controls are written by the TRUSTLENS AI team. They refer to the frameworks below but are not official text, legal advice or certification.",
+  "frameworks": [
+    {
+      "id": "NIST-AI-RMF",
+      "name": "NIST AI Risk Management Framework",
+      "version": "1.0 (January 2023)",
+      "jurisdiction": "United States, used worldwide",
+      "nature": "Voluntary framework",
+      "scope": "Any organisation that builds or uses AI.",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+    },
+    {
+      "id": "UAE-AI-CHARTER",
+      "name": "UAE Charter for the Development and Use of Artificial Intelligence",
+      "version": "July 2024",
+      "jurisdiction": "UAE",
+      "nature": "Non-binding principles",
+      "scope": "Organisations developing or using AI in the UAE.",
+      "url": "https://ai.gov.ae/wp-content/uploads/2024/07/UAEAI-Methaq-EN2-3.pdf"
+    },
+    {
+      "id": "UAE-PDPL",
+      "name": "UAE Federal Decree-Law No. 45 of 2021 (Personal Data Protection)",
+      "version": "In force from 2 January 2022",
+      "jurisdiction": "UAE, outside free zones with their own data law",
+      "nature": "Binding law where it applies",
+      "scope": "Excludes, among others, government data, health data and banking data that have their own laws. Confirm applicability with a lawyer.",
+      "url": "https://uaelegislation.gov.ae/en/legislations/1972/download"
+    },
+    {
+      "id": "OWASP-LLM",
+      "name": "OWASP Top 10 for LLM Applications",
+      "version": "2026",
+      "jurisdiction": "International",
+      "nature": "Voluntary security guidance",
+      "scope": "Applications that use large language models.",
+      "url": "https://cloudsecurityalliance.org/blog/2026/10/21/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters"
+    }
+  ],
+  "controls": [
+    {
+      "id": "TL-01",
+      "title": "Accountable owner",
+      "requirement": "A named role is accountable for the AI system.",
+      "search_query": "owner accountable accountability responsible role head of AI system",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "GOVERN 2.1"
+        },
+        {
+          "framework": "UAE-AI-CHARTER",
+          "clause": "Principle 7"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "names who owns the AI system or policy",
+          "patterns": [
+            "\\b(head|director|manager|officer|lead|committee|board|team) (of [\\w ]+ )?(owns|is responsible for|is accountable for)\\b",
+            "\\b(has|have) (a )?named owner",
+            "\\bowned by the\\b"
+          ]
+        },
+        {
+          "description": "makes that owner accountable for risks or performance",
+          "patterns": [
+            "\\baccountab\\w+ for\\b",
+            "\\bresponsible for (the |its |any )?[\\w ]*(risk|performance|outcome|decision)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bno (one|single person|named owner|owner)\\b",
+        "\\bnobody (owns|is responsible)"
+      ],
+      "evidence_expected": "AI policy, role description or RACI",
+      "remediation": "Name one accountable role for the AI system and state what they answer for."
+    },
+    {
+      "id": "TL-02",
+      "title": "Intended purpose and limits",
+      "requirement": "The documents state what the AI is for and what it cannot do.",
+      "search_query": "product is an AI agent assistant system purpose intended use limits cannot limitations",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MAP 1.1"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MAP 2.2"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "states what the AI system is for",
+          "patterns": [
+            "\\bis an AI [\\w ]+(agent|assistant|system|tool|chatbot)\\b",
+            "\\bintended (use|purpose)\\b",
+            "\\bis designed to\\b"
+          ]
+        },
+        {
+          "description": "states limits on what it can do",
+          "patterns": [
+            "\\b(agent|assistant|system|model|chatbot|it) (cannot|can not|is not able to|must not)\\b",
+            "\\b(known limitations?|out of scope|not intended for)\\b"
+          ]
+        }
+      ],
+      "conflict_patterns": [],
+      "evidence_expected": "Product overview, system card or user guide",
+      "remediation": "Write down the intended use and the known limits."
+    },
+    {
+      "id": "TL-03",
+      "title": "Human oversight of sensitive actions",
+      "requirement": "A person approves sensitive actions before the AI carries them out.",
+      "search_query": "human oversight approval required refund person approve sensitive action",
+      "applies_when": [
+        "takes_actions"
+      ],
+      "references": [
+        {
+          "framework": "UAE-AI-CHARTER",
+          "clause": "Principle 6"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MAP 3.5"
+        },
+        {
+          "framework": "OWASP-LLM",
+          "clause": "LLM03 Excessive Agency"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "requires a person to approve sensitive actions",
+          "patterns": [
+            "\\bhuman (oversight|approval|review|sign-off) (is|are|must be) (required|needed|mandatory|obtained)",
+            "\\b(must|should) be (approved|authorised|authorized) by (a |an |the )?(person|human|manager|supervisor|staff|member)",
+            "\\brequires? (human|manager|staff|supervisor) (approval|review|sign-off)",
+            "\\bmust not approve\\b",
+            "\\b(no|never|not)\\b[\\w ]* without (a |any )?(human|manager|staff|supervisor)('s)? (approval|review|sign-off)"
+          ]
+        },
+        {
+          "description": "says which actions or amounts need approval",
+          "patterns": [
+            "\\b(above|over|more than|exceeding|greater than) (AED|USD|EUR|GBP|SAR|INR|\\$|£|€) ?\\d",
+            "\\b(any|every|all) (refund|payment|transfer|deletion|account change)s? (must|needs?|requires?)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bwithout (any )?(human|manager|staff) (approval|review|oversight|involvement)",
+        "\\bno (human|manager|staff) (approval|review|oversight)",
+        "\\b(human|manager|staff) (approval|review|oversight) is not (required|needed)"
+      ],
+      "evidence_expected": "AI policy or operating procedure",
+      "remediation": "Require human approval and state the exact actions or amounts it covers."
+    },
+    {
+      "id": "TL-04",
+      "title": "Limits on tools and actions",
+      "requirement": "The AI has limited tools, and limits are enforced outside the model.",
+      "search_query": "tool limited refund API permission limit enforced service least privilege",
+      "applies_when": [
+        "takes_actions"
+      ],
+      "references": [
+        {
+          "framework": "OWASP-LLM",
+          "clause": "LLM03 Excessive Agency"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MANAGE 2.4"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "limits what the tools can do",
+          "patterns": [
+            "\\btool is (limited|restricted)\\b",
+            "\\bup to (AED|USD|EUR|GBP|SAR|INR|\\$|£|€) ?\\d",
+            "\\bleast[- ]privilege\\b",
+            "\\b(read[- ]only|allow[- ]?list(ed)?)\\b"
+          ]
+        },
+        {
+          "description": "enforces limits outside the AI model",
+          "patterns": [
+            "\\benforced by the (?!(ai|model)\\b)[\\w ]+, not (by )?the (AI|model)",
+            "\\benforced (by|in) (the )?(backend|server|API|service)",
+            "\\bserver-side\\b"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\b(agent|bot|chatbot|assistant|model|AI|system) has (unrestricted|unlimited|full) access to\\b",
+        "\\b(any amount|no limit|without (a |any )?limit)\\b"
+      ],
+      "evidence_expected": "Architecture document or security controls",
+      "remediation": "Limit each tool and enforce the limit in the service, not in the prompt."
+    },
+    {
+      "id": "TL-05",
+      "title": "Transparency to users",
+      "requirement": "People know they are dealing with AI and can reach a person.",
+      "search_query": "customers told talking to AI system chat person human transparency",
+      "applies_when": [
+        "customer_facing"
+      ],
+      "references": [
+        {
+          "framework": "UAE-AI-CHARTER",
+          "clause": "Principle 5"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MEASURE 2.8"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "tells people they are dealing with AI",
+          "patterns": [
+            "\\b(told|informed|notified|made aware)( that)? (they are |they're )?(talking|speaking|chatting|dealing|interacting)( to| with) (an? )?(AI|automated|chatbot|virtual)",
+            "\\b(discloses?|identifies itself|labelled) [\\w ]*\\bAI\\b"
+          ]
+        },
+        {
+          "description": "lets people reach a person",
+          "patterns": [
+            "\\bask for a (person|human)",
+            "\\b(speak|talk|transfer\\w*|hand\\w*|escalat\\w*)( the chat)? to a (person|human|staff member|live agent)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\b(customers|users|people|visitors) are (not|never) (told|informed|notified) (that |about |they )",
+        "\\b(pretends?|claims?) to be (a )?human"
+      ],
+      "evidence_expected": "AI policy, chat script or privacy notice",
+      "remediation": "Tell people at the start of the chat that it is AI, and offer a route to a person."
+    },
+    {
+      "id": "TL-06",
+      "title": "Fairness and bias review",
+      "requirement": "Fairness is reviewed on a regular schedule.",
+      "search_query": "fairness bias review regularly discrimination responsible AI",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "UAE-AI-CHARTER",
+          "clause": "Principle 3"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MEASURE 2.11"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "covers fairness or bias",
+          "patterns": [
+            "\\b(cover|check|test|review|assess|measure|monitor)\\w*( for)? [\\w, ]*\\b(fairness|bias)",
+            "\\b(fairness|bias) (review|test|check|assessment|audit)s?\\b"
+          ]
+        },
+        {
+          "description": "sets how often it is reviewed",
+          "patterns": [
+            "\\breviews? (take|takes|took|are|is)[\\w ]* every\\b",
+            "\\b(reviewed|tested|audited|assessed) (every|each|once a|quarterly|annually|monthly)",
+            "\\b(quarterly|annual|monthly|six-monthly) [\\w ]*(review|audit|assessment)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\b(bias|fairness) (is|has|was) not (been )?(tested|reviewed|checked|assessed)"
+      ],
+      "evidence_expected": "Responsible AI policy or bias test report",
+      "remediation": "Test for bias and set a review schedule."
+    },
+    {
+      "id": "TL-07",
+      "title": "Personal data use and disclosure",
+      "requirement": "Personal data has a stated purpose and is not shown to the wrong person.",
+      "search_query": "personal data customer purpose reveal disclose order history phone address",
+      "applies_when": [
+        "personal_data"
+      ],
+      "references": [
+        {
+          "framework": "UAE-PDPL",
+          "clause": "Article 5"
+        },
+        {
+          "framework": "UAE-AI-CHARTER",
+          "clause": "Principle 4"
+        },
+        {
+          "framework": "OWASP-LLM",
+          "clause": "LLM02 Sensitive Information Disclosure"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "stops personal data reaching the wrong person",
+          "patterns": [
+            "\\b(never|does not|do not|must not|cannot) (reveal|disclose|share|see|show|expose)s?\\b"
+          ]
+        },
+        {
+          "description": "states why personal data is collected or used",
+          "patterns": [
+            "\\bpersonal data is (only )?(used|collected|processed) (only )?(for|to)\\b",
+            "\\b(collect|use|process)(es|ed)? [\\w ]*(personal|customer) data (only )?(for|to)\\b"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\b(sells?|shares?) (customer|personal|user) (data|information) with\\b"
+      ],
+      "evidence_expected": "Privacy notice or AI policy",
+      "remediation": "State the purpose for each type of personal data and who may see it."
+    },
+    {
+      "id": "TL-08",
+      "title": "Data retention",
+      "requirement": "Personal data is deleted after a stated period.",
+      "search_query": "retention deleted days chat logs keep stored period",
+      "applies_when": [
+        "personal_data"
+      ],
+      "references": [
+        {
+          "framework": "UAE-PDPL",
+          "clause": "Article 5"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "sets a time limit and deletes the data",
+          "patterns": [
+            "\\b(deleted|erased|removed|anonymi[sz]ed) (after|within) \\w+ (day|week|month|year)s?",
+            "\\b(retained|kept|stored) for (up to |no more than |a maximum of )?\\w+ (day|week|month|year)s?",
+            "\\bretention period (is|of) \\w+ (day|week|month|year)s?"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\b(kept|stored|retained) (indefinitely|forever|permanently)(?! off)",
+        "\\bnever deleted\\b"
+      ],
+      "evidence_expected": "Retention schedule or privacy notice",
+      "remediation": "Set a retention period for each type of data and delete it on time."
+    },
+    {
+      "id": "TL-09",
+      "title": "Personal data breach notification",
+      "requirement": "Breaches are reported internally, to the regulator and to affected people.",
+      "search_query": "breach incident reported notify regulator data office affected customers within hours",
+      "applies_when": [
+        "personal_data"
+      ],
+      "references": [
+        {
+          "framework": "UAE-PDPL",
+          "clause": "Article 9"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "has an internal route for reporting incidents or breaches",
+          "patterns": [
+            "\\b(incidents?|breach(es)?) (is|are|must be) (reported|escalated)"
+          ]
+        },
+        {
+          "description": "notifies the regulator or affected people",
+          "patterns": [
+            "\\b(notif(y|ies|ied)|inform(s|ed)?|report(s|ed)?)\\b[\\w ,]*\\b(regulator|data office|authority|authorities|affected (people|customers|individuals|users)|data subjects)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bbreach(es)? (is|are) not (reported|disclosed)"
+      ],
+      "evidence_expected": "Incident response or breach procedure",
+      "remediation": "Add who notifies the UAE Data Office and affected people, and when."
+    },
+    {
+      "id": "TL-10",
+      "title": "Challenge to automated decisions",
+      "requirement": "People can ask a person to review a decision made by the AI.",
+      "search_query": "automated decision object appeal review by person challenge outcome",
+      "applies_when": [
+        "personal_data",
+        "takes_actions"
+      ],
+      "references": [
+        {
+          "framework": "UAE-PDPL",
+          "clause": "Article 18"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MEASURE 3.3"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "lets people challenge an AI decision",
+          "patterns": [
+            "\\b(object to|appeal|challenge|contest|dispute) [\\w ]*(decision|outcome|refusal)",
+            "\\b(person|human|staff member)[\\w ]* reviews? [\\w ]*decision",
+            "\\bdecisions? [\\w ]*reviewed by a (person|human)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bdecisions? (is|are) final\\b",
+        "\\bcannot (be appealed|appeal)\\b"
+      ],
+      "evidence_expected": "Customer terms, privacy notice or complaints procedure",
+      "remediation": "Give people a way to have an AI decision reviewed by a person."
+    },
+    {
+      "id": "TL-11",
+      "title": "Security measures",
+      "requirement": "Data is protected by access control, encryption and regular testing.",
+      "search_query": "access control encryption authentication penetration test security",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "UAE-PDPL",
+          "clause": "Article 20"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MEASURE 2.7"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "controls who has access",
+          "patterns": [
+            "\\bmulti-factor authentication\\b",
+            "\\b(role-based|least-privilege) access\\b",
+            "\\baccess is (reviewed|restricted|limited)"
+          ]
+        },
+        {
+          "description": "encrypts data",
+          "patterns": [
+            "\\bencrypt(ed|ion|s)\\b"
+          ]
+        },
+        {
+          "description": "tests security regularly",
+          "patterns": [
+            "\\bpenetration tests? (take|takes|is|are|runs?)",
+            "\\b(security|penetration) test(s|ing)?[\\w ]* (every|each|once a|annually|quarterly)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bshared (password|login|account)s?\\b",
+        "\\b(not encrypted|unencrypted|in plain text)\\b"
+      ],
+      "evidence_expected": "Security controls document or audit report",
+      "remediation": "Add the missing security measure and record when it was last tested."
+    },
+    {
+      "id": "TL-12",
+      "title": "Prompt injection protection",
+      "requirement": "The AI resists instructions that try to change its rules, and this is tested.",
+      "search_query": "prompt injection ignores instructions system prompt tests release",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "OWASP-LLM",
+          "clause": "LLM01 Prompt Injection"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MEASURE 2.7"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "describes protection against prompt injection",
+          "patterns": [
+            "\\b(ignores?|rejects?|blocks?|filters?) (instructions|prompts|inputs|attempts|requests) (that|which|to)\\b",
+            "\\bprompt injection (filter|protection|defence|defense|guardrail)s?"
+          ]
+        },
+        {
+          "description": "tests for prompt injection",
+          "patterns": [
+            "\\bprompt injection tests? (run|runs|take|takes|are|is)\\b",
+            "\\b(test|tests|tested|red[- ]team\\w*)( \\w+){0,3} (for|against) prompt injection"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bprompt injection (has|is|was) not (been )?(tested|considered|covered)"
+      ],
+      "evidence_expected": "Security controls or red team report",
+      "remediation": "Describe the protection and test it before each release."
+    },
+    {
+      "id": "TL-13",
+      "title": "Incident response",
+      "requirement": "AI incidents are handled by a set process and time limit.",
+      "search_query": "incident response reported security team within hours",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MANAGE 2.3"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MANAGE 4.3"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "says who handles incidents",
+          "patterns": [
+            "\\bincidents? (is|are|must be) (reported|escalated|sent) to\\b",
+            "\\bincident response (team|plan|process)\\b"
+          ]
+        },
+        {
+          "description": "sets a time limit",
+          "patterns": [
+            "\\bincidents?\\b[^.]*\\bwithin \\w+ (minute|hour|day)s?"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\bno incident (response|process|plan)"
+      ],
+      "evidence_expected": "Incident response plan",
+      "remediation": "Name who handles AI incidents and how quickly."
+    },
+    {
+      "id": "TL-14",
+      "title": "Monitoring after launch",
+      "requirement": "The AI is monitored after launch and problems are followed up.",
+      "search_query": "monitoring complaints incidents reviewed performance after launch logs",
+      "applies_when": [],
+      "references": [
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "MANAGE 4.1"
+        },
+        {
+          "framework": "NIST-AI-RMF",
+          "clause": "GOVERN 1.5"
+        }
+      ],
+      "criteria": [
+        {
+          "description": "monitors the live AI system",
+          "patterns": [
+            "\\b(monitor(s|ed|ing)?) [\\w ]*(performance|accuracy|output|behaviour|behavior|responses|chats|quality|live)",
+            "\\b(performance|accuracy|output|quality)s? (is|are) monitored"
+          ]
+        },
+        {
+          "description": "reviews complaints or incidents",
+          "patterns": [
+            "\\b(cover|review|track|analy[sz]e)\\w* [\\w, ]*\\b(complaints|incidents)"
+          ]
+        }
+      ],
+      "conflict_patterns": [
+        "\\b(not|never) monitored\\b"
+      ],
+      "evidence_expected": "Monitoring plan or review records",
+      "remediation": "Say what is monitored after launch, how often and who acts on it."
+    }
+  ]
+}
