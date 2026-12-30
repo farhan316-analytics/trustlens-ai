@@ -7,6 +7,20 @@ TRUSTLENS AI helps organisations assess the governance readiness, security postu
 
 > **MVP status:** Day 1 of 10. Assessment intake and evidence ingestion work. Governance and security engines are not yet implemented. Do not present this build as a functioning compliance or security scanner.
 
+## Screenshots
+
+**Home screen**
+
+![Home screen](docs/screenshots/home.png)
+
+**Creating an assessment**
+
+![Assessment created](docs/screenshots/assessment.png)
+
+**Reading evidence documents**
+
+![Evidence extracted with sources](docs/screenshots/evidence.png)
+
 ## Problem
 AI procurement and deployment reviews are fragmented. Vendor claims, governance documents, architecture diagrams and security test results are often assessed separately. This makes it difficult to verify whether stated controls are implemented and effective.
 
